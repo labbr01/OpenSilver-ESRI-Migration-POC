@@ -1,0 +1,49 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36518.9 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MapOpenSilver.Browser", "MapOpenSilver.Browser\MapOpenSilver.Browser.csproj", "{A2703434-132E-4A41-A36E-BE93D7A9CAFD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MapOpenSilver", "MapOpenSilver\MapOpenSilver.csproj", "{3C1FA66E-EDE1-408A-A037-6F965FD02072}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MapOpenSilver.Simulator", "MapOpenSilver.Simulator\MapOpenSilver.Simulator.csproj", "{FC08BF74-8EFB-4850-AE0C-E38910AD291E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MapOpenSilver.MauiHybrid", "MapOpenSilver.MauiHybrid\MapOpenSilver.MauiHybrid.csproj", "{8FCCC75B-60EB-4608-81CD-4E3D8D1ED689}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MapOpenSilver.Photino", "MapOpenSilver.Photino\MapOpenSilver.Photino.csproj", "{8A20CFD2-02FA-4FB9-A564-BC0ABC07B80C}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A2703434-132E-4A41-A36E-BE93D7A9CAFD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A2703434-132E-4A41-A36E-BE93D7A9CAFD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A2703434-132E-4A41-A36E-BE93D7A9CAFD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A2703434-132E-4A41-A36E-BE93D7A9CAFD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3C1FA66E-EDE1-408A-A037-6F965FD02072}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3C1FA66E-EDE1-408A-A037-6F965FD02072}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3C1FA66E-EDE1-408A-A037-6F965FD02072}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3C1FA66E-EDE1-408A-A037-6F965FD02072}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FC08BF74-8EFB-4850-AE0C-E38910AD291E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FC08BF74-8EFB-4850-AE0C-E38910AD291E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FC08BF74-8EFB-4850-AE0C-E38910AD291E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FC08BF74-8EFB-4850-AE0C-E38910AD291E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8FCCC75B-60EB-4608-81CD-4E3D8D1ED689}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8FCCC75B-60EB-4608-81CD-4E3D8D1ED689}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8FCCC75B-60EB-4608-81CD-4E3D8D1ED689}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8FCCC75B-60EB-4608-81CD-4E3D8D1ED689}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8A20CFD2-02FA-4FB9-A564-BC0ABC07B80C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8A20CFD2-02FA-4FB9-A564-BC0ABC07B80C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8A20CFD2-02FA-4FB9-A564-BC0ABC07B80C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8A20CFD2-02FA-4FB9-A564-BC0ABC07B80C}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {C963FF1A-0F56-4F0B-8D72-31319E2C1E0F}
+	EndGlobalSection
+EndGlobal

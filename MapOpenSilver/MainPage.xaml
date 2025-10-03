@@ -1,0 +1,106 @@
+﻿<Page x:Class="MapOpenSilver.MainPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:local="clr-namespace:MapOpenSilver"
+      xmlns:controls="clr-namespace:MapOpenSilver.Controls"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      mc:Ignorable="d"
+      Foreground="{DynamicResource Theme_TextBrush}">
+
+    <Grid Background="{DynamicResource Theme_BackgroundBrush}">
+        <!-- Définition des lignes : Toolbar, Carte, Résultats -->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60"/>      <!-- Barre d'outils fixe -->
+            <RowDefinition Height="*"/>       <!-- Zone carte (prend tout l'espace restant) -->
+            <RowDefinition Height="200"/>     <!-- Zone résultats fixe -->
+        </Grid.RowDefinitions>
+
+        <!-- Barre d'outils supérieure -->
+        <Border Grid.Row="0" Background="LightBlue" BorderBrush="DarkBlue" BorderThickness="1">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="10">
+                <TextBlock Text="🗺️ MapOpenSilver - Québec (HTTP Bridge)" FontSize="16" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,20,0"/>
+                
+                <!-- Section Couches -->
+                <StackPanel Orientation="Horizontal" Margin="0,0,20,0">
+                    <TextBlock Text="Couches:" FontSize="12" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                    <CheckBox x:Name="EeeCheckBox" 
+                              Content="🌿 EEE" 
+                              FontSize="12" 
+                              VerticalAlignment="Center" 
+                              Checked="OnEeeLayerChecked"
+                              Unchecked="OnEeeLayerUnchecked"
+                              Margin="5,0"/>
+                </StackPanel>
+                
+                <!-- Section Outils -->
+                <Button Content="🔍 Identifier" Click="OnIdentifyClick" Margin="5,0"/>
+                <Button Content="📐 Mesurer" Click="OnMeasureClick" Margin="5,0"/>
+                <Button Content="🏠 Québec" Click="OnZoomToQuebecClick" Margin="5,0"/>
+                <Button Content="🧪 Test HTTP" Click="OnTestCommunicationClick" Margin="5,0"/>
+                
+                <!-- Section Debug -->
+                <StackPanel Orientation="Horizontal" Margin="20,0,0,0">
+                    <TextBlock Text="Debug:" FontSize="12" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                    <CheckBox x:Name="DebugInterfaceCheckBox" 
+                              Content="🐛 Interface Debug" 
+                              FontSize="12" 
+                              VerticalAlignment="Center" 
+                              Checked="OnDebugInterfaceChecked"
+                              Unchecked="OnDebugInterfaceUnchecked"
+                              Margin="5,0"/>
+                    <Button Content="🧪 Test TreeView" Click="OnTestTreeViewClick" Margin="5,0" FontSize="10"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Zone principale pour la carte - CORRIGÉ: EsriMapControl au lieu de MapLibreControl -->
+        <Border Grid.Row="1" Background="White" BorderBrush="DarkGreen" BorderThickness="1">
+            <controls:EsriMapControl x:Name="MapControl" 
+                                     StatusChanged="OnMapStatusChanged"
+                                     MapClicked="OnMapClicked"
+                                     IdentificationResultsReceived="OnIdentificationResultsReceived"/>
+        </Border>
+
+        <!-- Zone des résultats en bas - DIVISÉE EN 2 -->
+        <Grid Grid.Row="2" Background="LightYellow" Margin="5">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>          <!-- Messages de statut -->
+                <ColumnDefinition Width="5"/>          <!-- Séparateur -->
+                <ColumnDefinition Width="*"/>          <!-- Résultats d'identification -->
+            </Grid.ColumnDefinitions>
+            
+            <!-- Zone 1: Messages de statut (ScrollViewer traditionnel) -->
+            <Border Grid.Column="0" Background="LightBlue" BorderBrush="DarkBlue" BorderThickness="1" Padding="5">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    
+                    <TextBlock Grid.Row="0" Text="📋 MESSAGES DE STATUT" 
+                               FontSize="12" FontWeight="Bold" 
+                               Foreground="DarkBlue" Margin="0,0,0,5"/>
+                    
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                        <TextBlock x:Name="StatusMessagesTextBlock" 
+                                   Text="Prêt - Activez une couche pour commencer" 
+                                   FontSize="11" 
+                                   Foreground="DarkBlue" 
+                                   TextWrapping="Wrap"/>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+            
+            <!-- Séparateur - Version OpenSilver compatible -->
+            <Border Grid.Column="1" Width="5" Background="Gray" 
+                    Cursor="SizeWE"/>
+            <!-- Note: GridSplitter pas disponible dans OpenSilver, utiliser Border simple -->
+            
+            <!-- Zone 2: Résultats d'identification (TreeView dédié) -->
+            <Border Grid.Column="2" Background="LightYellow" BorderBrush="Orange" BorderThickness="1">
+                <controls:IdentificationResultsControl x:Name="IdentificationResults"/>
+            </Border>
+        </Grid>
+    </Grid>
+</Page>
